@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <aside class="rr-side">
   <a class="rr-brand" href="#notices">
-    <svg class="rr-mark" viewBox="0 0 24 24" aria-hidden="true">
+    <svg class="rr-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
       <rect width="24" height="24" rx="6"/>
       <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4"/>
       <path class="rr-sweep" d="M12 12V4.5A7.5 7.5 0 0 1 17.3 6.7z"/>
@@ -25,13 +25,13 @@
   <div class="rr-switch">
     <span class="rr-switch-name" id="rr-sw-name"></span>
     <span class="rr-switch-meta"><span id="rr-sw-kind"></span> · <span id="rr-sw-left"></span></span>
-    <svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5 8 3.5l3 3M5 9.5l3 3 3-3"/></svg>
+    <svg class="rr-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5 8 3.5l3 3M5 9.5l3 3 3-3"/></svg>
     <select id="rr-sw" aria-label="Current notice"></select>
   </div>
   <nav class="rr-nav" aria-label="Main">
-    <a href="#notices"><svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 11V7a4.5 4.5 0 0 1 9 0v4l1.25 1.5H2.25z"/><path d="M6.5 14.25a1.5 1.5 0 0 0 3 0"/></svg>Notices<span class="rr-count" id="rr-n-notices"></span></a>
-    <a href="#impact"><svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><circle cx="8" cy="8" r="3"/><path d="M8 8l4.4-4.4"/></svg>Impact<span class="rr-count" id="rr-n-impact"></span></a>
-    <a href="#fixes"><svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.5" r="1.75"/><circle cx="4" cy="12.5" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="M4 5.25v5.5M12 10.75V6.5a2 2 0 0 0-2-2H7.5"/><path d="M9 3 7.5 4.5 9 6"/></svg>Fixes<span class="rr-count"><span id="rr-n-fixes"></span><span class="rr-open"> open</span></span></a>
+    <a href="#notices"><svg class="rr-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 11V7a4.5 4.5 0 0 1 9 0v4l1.25 1.5H2.25z"/><path d="M6.5 14.25a1.5 1.5 0 0 0 3 0"/></svg>Notices<span class="rr-count" id="rr-n-notices"></span></a>
+    <a href="#impact"><svg class="rr-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><circle cx="8" cy="8" r="3"/><path d="M8 8l4.4-4.4"/></svg>Impact<span class="rr-count" id="rr-n-impact"></span></a>
+    <a href="#fixes"><svg class="rr-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.5" r="1.75"/><circle cx="4" cy="12.5" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="M4 5.25v5.5M12 10.75V6.5a2 2 0 0 0-2-2H7.5"/><path d="M9 3 7.5 4.5 9 6"/></svg>Fixes<span class="rr-count"><span id="rr-n-fixes"></span><span class="rr-open"> open</span></span></a>
   </nav>
   <div class="rr-foot">
     <p class="rr-note">Mockup · all data is made up</p>
@@ -45,7 +45,7 @@
       <span class="rr-deep"><span class="rr-sep" aria-hidden="true">/</span><a href="#impact" id="rr-c2"></a><span class="rr-sep" aria-hidden="true">/</span><span id="rr-c3"></span></span>
     </nav>
     <form class="rr-search" role="search">
-      <svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.25 3.25"/></svg>
+      <svg class="rr-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.25 3.25"/></svg>
       <input id="rr-q" type="search" placeholder="Search labs, files, PRs" aria-label="Search" autocomplete="off">
       <kbd>⌘K</kbd>
     </form>
@@ -54,10 +54,10 @@
   <main id="view"></main>
   <div aria-live="polite"><div class="toast" id="rr-toast" hidden><span></span><button type="button">Undo</button></div></div>
 </div>
-<script src="data.js"></script>
-<script src="views/notices.js"></script>
-<script src="views/impact.js"></script>
-<script src="views/fixes.js"></script>
+<script src="data.js?v=2"></script>
+<script src="views/notices.js?v=2"></script>
+<script src="views/impact.js?v=2"></script>
+<script src="views/fixes.js?v=2"></script>
 <script>
 {
   const NAMES = ['notices', 'impact', 'fixes'];

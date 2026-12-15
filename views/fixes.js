@@ -163,7 +163,7 @@ details:not([open])>summary .fx-caret{transform:rotate(-90deg)}
     down: '<path d="M4 6l4 4 4-4"/>',
   };
   // Same radar mark as the sidebar (styled by .rr-mark in styles.css): the avatar for every drafted fix.
-  const MARK = '<svg class="rr-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4"/><path class="rr-sweep" d="M12 12V4.5A7.5 7.5 0 0 1 17.3 6.7z"/><path class="rr-beam" d="M12 12l5.3-5.3"/><circle class="rr-blip" cx="15.4" cy="15.2" r="1.3"/></svg>';
+  const MARK = '<svg class="rr-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4"/><path class="rr-sweep" d="M12 12V4.5A7.5 7.5 0 0 1 17.3 6.7z"/><path class="rr-beam" d="M12 12l5.3-5.3"/><circle class="rr-blip" cx="15.4" cy="15.2" r="1.3"/></svg>';
   const svg = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 
   // Data is ours, but code samples hold < and & (prompt templates), so escape before innerHTML.
