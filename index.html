@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retirement Radar</title>
+<meta name="claude:search" content="A clickable mockup of Retirement Radar, an internal tool for a course team. When an AI model or a library is retired, it finds every course lab that uses it and shows the replacement code Claude drafted for each one as a pull request. It is styled like a black-and-white SaaS control room: a left sidebar with a radar logo, a notice switcher and live counts, a breadcrumb and search bar on top, monospace file paths and PR numbers, and red used only for close deadlines and fixes that need a person. All of its data is made up.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="rr-side">
+  <a class="rr-brand" href="#notices">
+    <svg class="rr-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="24" height="24" rx="6"/>
+      <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4"/>
+      <path class="rr-sweep" d="M12 12V4.5A7.5 7.5 0 0 1 17.3 6.7z"/>
+      <path class="rr-beam" d="M12 12l5.3-5.3"/>
+      <circle class="rr-blip" cx="15.4" cy="15.2" r="1.3"/>
+    </svg>
+    Retirement Radar
+  </a>
+  <div class="rr-switch">
+    <span class="rr-switch-name" id="rr-sw-name"></span>
+    <span class="rr-switch-meta"><span id="rr-sw-kind"></span> · <span id="rr-sw-left"></span></span>
+    <svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5 8 3.5l3 3M5 9.5l3 3 3-3"/></svg>
+    <select id="rr-sw" aria-label="Current notice"></select>
+  </div>
+  <nav class="rr-nav" aria-label="Main">
+    <a href="#notices"><svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 11V7a4.5 4.5 0 0 1 9 0v4l1.25 1.5H2.25z"/><path d="M6.5 14.25a1.5 1.5 0 0 0 3 0"/></svg>Notices<span class="rr-count" id="rr-n-notices"></span></a>
+    <a href="#impact"><svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><circle cx="8" cy="8" r="3"/><path d="M8 8l4.4-4.4"/></svg>Impact<span class="rr-count" id="rr-n-impact"></span></a>
+    <a href="#fixes"><svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.5" r="1.75"/><circle cx="4" cy="12.5" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="M4 5.25v5.5M12 10.75V6.5a2 2 0 0 0-2-2H7.5"/><path d="M9 3 7.5 4.5 9 6"/></svg>Fixes<span class="rr-count"><span id="rr-n-fixes"></span><span class="rr-open"> open</span></span></a>
+  </nav>
+  <div class="rr-foot">
+    <p class="rr-note">Mockup · all data is made up</p>
+    <div class="rr-user"><span class="rr-avatar" aria-hidden="true">SO</span><span>Sam Okoro<small>Course engineering</small></span></div>
+  </div>
+</aside>
+<div class="rr-content">
+  <header class="rr-top">
+    <nav class="rr-crumbs" id="rr-crumbs" aria-label="Breadcrumb">
+      <a href="#notices" id="rr-c1">Notices</a>
+      <span class="rr-deep"><span class="rr-sep" aria-hidden="true">/</span><a href="#impact" id="rr-c2"></a><span class="rr-sep" aria-hidden="true">/</span><span id="rr-c3"></span></span>
+    </nav>
+    <form class="rr-search" role="search">
+      <svg class="rr-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.25 3.25"/></svg>
+      <input id="rr-q" type="search" placeholder="Search labs, files, PRs" aria-label="Search" autocomplete="off">
+      <kbd>⌘K</kbd>
+    </form>
+    <p class="rr-status"><span class="rr-live" aria-hidden="true"></span>Last scan 6 min ago · 1,214 files</p>
+  </header>
+  <main id="view"></main>
+  <div aria-live="polite"><div class="toast" id="rr-toast" hidden><span></span><button type="button">Undo</button></div></div>
+</div>
+<script src="data.js"></script>
+<script src="views/notices.js"></script>
+<script src="views/impact.js"></script>
+<script src="views/fixes.js"></script>
+<script>
+{
+  const NAMES = ['notices', 'impact', 'fixes'];
+  const TITLES = { impact: 'Impact', fixes: 'Fixes' };
+  const $ = id => document.getElementById(id);
+  let current = 'notices';
+
+  // Shell chrome: counts, active nav, breadcrumb and notice switcher, all computed from RR.
+  function refresh() {
+    const n = RR.notices.find(x => x.id === RR.state.noticeId) || RR.notices[0];
+    const hits = RR.hits.filter(h => h.noticeId === n.id);
+    const left = Math.round((Date.parse(n.retires) - Date.parse(RR.today)) / 864e5);
+    $('rr-n-notices').textContent = RR.notices.length;
+    $('rr-n-impact').textContent = hits.length;
+    $('rr-n-fixes').textContent = hits.filter(h => h.status === 'ready' || h.status === 'review').length;
+    for (const a of document.querySelectorAll('.rr-nav a')) {
+      if (a.hash === '#' + current) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    $('rr-crumbs').dataset.view = current;
+    $('rr-c2').textContent = n.name;
+    $('rr-c3').textContent = TITLES[current] || '';
+    $('rr-c1').toggleAttribute('aria-current', current === 'notices');
+    $('rr-c3').toggleAttribute('aria-current', current !== 'notices');
+    $('rr-sw').value = n.id;
+    $('rr-sw-name').textContent = n.name;
+    $('rr-sw-kind').textContent = n.kind === 'model' ? 'Model' : 'Library';
+    $('rr-sw-left').textContent = left + ' days left';
+    $('rr-sw-left').className = left < 60 ? 'rr-late' : '';
+  }
+
+  function route() {
+    const hash = location.hash.slice(1);
+    current = NAMES.includes(hash) ? hash : 'notices';
+    // Swap in a fresh <main> so listeners from the previous view go with it.
+    const old = $('view');
+    const main = old.cloneNode(false);
+    old.replaceWith(main);
+    try {
+      const view = (window.RR_VIEWS || {})[current];
+      if (typeof view !== 'function') throw new Error('the ' + current + ' view did not load.');
+      view(main);
+    } catch (err) {
+      console.error(err);
+      const p = document.createElement('p');
+      p.className = 'rr-error';
+      p.textContent = 'This page could not be shown: ' + err.message;
+      main.replaceChildren(p);
+    }
+    refresh();
+    scrollTo(0, 0);
+  }
+
+  // One toast at a time, bottom-right. undo is optional; the Undo button shows only when it is given.
+  let toastTimer;
+  function toast(msg, undo) {
+    const t = $('rr-toast'), b = t.querySelector('button');
+    t.querySelector('span').textContent = msg;
+    b.hidden = !undo;
+    b.onclick = () => { t.hidden = true; undo(); refresh(); };
+    t.hidden = true; void t.offsetWidth; t.hidden = false; // restart the entrance animation
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, undo ? 6000 : 4000);
+  }
+
+  RR.refresh = refresh;
+  RR.toast = toast;
+
+  for (const n of RR.notices) $('rr-sw').add(new Option(n.name + (n.scanned ? '' : ' (not scanned)'), n.id));
+  $('rr-sw').addEventListener('change', e => {
+    RR.state.noticeId = e.target.value;
+    RR.state.hitId = null;
+    RR.go(current === 'notices' ? 'impact' : current);
+  });
+
+  // Fake search: ⌘K / Ctrl+K focuses it, Enter says it is not wired up.
+  const q = $('rr-q');
+  addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); q.select(); }
+  });
+  q.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') q.blur(); }); // keep view shortcuts (J/K/M) out of typing
+  q.form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = q.value.trim();
+    toast(v ? `No results for "${v}". Search is not wired up in this mockup.` : 'Search is not wired up in this mockup.');
+  });
+
+  // Views call RR.refresh() after changing data; this also catches any in-page action that forgets to.
+  for (const type of ['click', 'change', 'keyup']) addEventListener(type, () => setTimeout(refresh));
+
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
